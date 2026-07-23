@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Archivo de Consolas — Historia del Hardware de Videojuegos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #101018;
+    --bg-panel: #17171f;
+    --card: #1c1c26;
+    --card-border: #2a2a38;
+    --text: #eef0f4;
+    --muted: #8d8da0;
+    --cyan: #4ff0d2;
+    --amber: #ffb238;
+    --magenta: #ff5c8a;
+    --grid-line: rgba(255,255,255,0.05);
+  }
+
+  *{ box-sizing: border-box; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 3px),
+      var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    line-height: 1.5;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position: relative;
+    padding: 90px 24px 70px;
+    text-align: center;
+    border-bottom: 1px solid var(--card-border);
+    overflow: hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(79,240,210,0.10), transparent 40%),
+      radial-gradient(circle at 80% 30%, rgba(255,92,138,0.10), transparent 40%),
+      radial-gradient(circle at 50% 90%, rgba(255,178,56,0.08), transparent 40%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 26px;
+  }
+  .power-dot{
+    width:8px; height:8px; border-radius:50%;
+    background: var(--cyan);
+    box-shadow: 0 0 8px 2px var(--cyan);
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse{ 50%{ opacity:.35; box-shadow:0 0 2px 0 var(--cyan);} }
+
+  h1{
+    position:relative;
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(22px, 4.4vw, 42px);
+    line-height: 1.6;
+    margin: 0 0 18px;
+    letter-spacing: 1px;
+  }
+  h1 span{ color: var(--cyan); }
+  .hero p{
+    position:relative;
+    max-width: 560px;
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  /* ---------- NAV / LEGEND ---------- */
+  .legend{
+    display:flex;
+    flex-wrap: wrap;
+    justify-content:center;
+    gap: 10px 22px;
+    padding: 22px 24px;
+    border-bottom: 1px solid var(--card-border);
+    background: var(--bg-panel);
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    backdrop-filter: blur(6px);
+  }
+  .legend a{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .5px;
+    color: var(--muted);
+    text-decoration:none;
+    border: 1px solid var(--card-border);
+    padding: 6px 12px;
+    border-radius: 20px;
+    transition: border-color .2s, color .2s;
+  }
+  .legend a:hover, .legend a:focus-visible{
+    color: var(--text);
+    border-color: var(--cyan);
+  }
+
+  /* ---------- GENERATION SECTIONS ---------- */
+  main{ max-width: 1080px; margin: 0 auto; padding: 10px 24px 80px; }
+
+  .gen{
+    padding-top: 64px;
+    scroll-margin-top: 80px;
+  }
+
+  .gen-head{
+    display:flex;
+    align-items: baseline;
+    gap: 18px;
+    margin-bottom: 6px;
+  }
+  .gen-num{
+    font-family:'Press Start 2P', monospace;
+    font-size: 13px;
+    color: var(--gen-color, var(--cyan));
+    flex-shrink:0;
+  }
+  .gen-title{
+    font-size: 21px;
+    font-weight: 700;
+    margin:0;
+  }
+  .gen-years{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    margin-left: auto;
+    white-space: nowrap;
+  }
+  .gen-rule{
+    height: 2px;
+    width: 100%;
+    margin: 16px 0 28px;
+    background: linear-gradient(90deg, var(--gen-color, var(--cyan)) 0%, transparent 65%);
+    opacity: .55;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 14px;
+  }
+
+  .card{
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 18px 18px 16px;
+    position: relative;
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+  .card:hover{
+    transform: translateY(-3px);
+    border-color: var(--gen-color, var(--cyan));
+    box-shadow: 0 10px 24px -12px rgba(0,0,0,.6);
+  }
+  .card::before{
+    content:"";
+    position:absolute; top:16px; right:16px;
+    width:9px; height:9px; border-radius:50%;
+    background: var(--gen-color, var(--cyan));
+    box-shadow: 0 0 6px 1px var(--gen-color, var(--cyan));
+  }
+  .card h3{
+    margin: 0 6px 4px 0;
+    font-size: 16px;
+    font-weight: 700;
+    padding-right: 16px;
+  }
+  .card .maker{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--gen-color, var(--cyan));
+    letter-spacing:.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .card p{
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .card .year{
+    display:inline-block;
+    margin-top: 12px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--text);
+    background: rgba(255,255,255,0.06);
+    border-radius: 4px;
+    padding: 2px 8px;
+  }
+
+  /* generation accent colors */
+  #g1{ --gen-color: #9fffb0; }
+  #g2{ --gen-color: #ffe680; }
+  #g3{ --gen-color: var(--amber); }
+  #g4{ --gen-color: var(--cyan); }
+  #g5{ --gen-color: var(--magenta); }
+  #g6{ --gen-color: #7ea8ff; }
+  #g7{ --gen-color: #c58fff; }
+  #g8{ --gen-color: var(--cyan); }
+  #g9{ --gen-color: var(--amber); }
+  #handhelds{ --gen-color: var(--magenta); }
+
+  footer{
+    text-align:center;
+    padding: 40px 24px 60px;
+    color: var(--muted);
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 11px;
+    border-top: 1px solid var(--card-border);
+  }
+  footer strong{ color: var(--text); }
+
+  @media (max-width: 520px){
+    .gen-head{ flex-wrap: wrap; }
+    .gen-years{ margin-left: 0; }
+    .legend{ gap: 8px 12px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .power-dot{ animation: none; }
+    .card{ transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="eyebrow"><span class="power-dot"></span>archivo de hardware &middot; 1972 — 2026</div>
+  <h1>Todas las <span>consolas</span><br>que marcaron una era</h1>
+  <p>Un repaso generación por generación de las máquinas que definieron cómo jugamos, desde el primer sistema doméstico hasta el hardware de hoy.</p>
+</section>
+
+<nav class="legend" aria-label="Navegación por generación">
+  <a href="#g1">1ª gen</a>
+  <a href="#g2">2ª gen</a>
+  <a href="#g3">3ª gen</a>
+  <a href="#g4">4ª gen</a>
+  <a href="#g5">5ª gen</a>
+  <a href="#g6">6ª gen</a>
+  <a href="#g7">7ª gen</a>
+  <a href="#g8">8ª gen</a>
+  <a href="#g9">9ª gen</a>
+  <a href="#handhelds">Portátiles</a>
+</nav>
+
+<main>
+
+  <section class="gen" id="g1">
+    <div class="gen-head">
+      <span class="gen-num">GEN 01</span>
+      <h2 class="gen-title">El origen</h2>
+      <span class="gen-years">1972 – 1976</span>
+    </div>
+    <div class="gen-rule"></div>
+    <div class="grid">
+      <div class="card"><h3>Magnavox Odyssey</h3><div class="maker">Magnavox</div><p>La primera consola doméstica comercial, con juegos analógicos y superposiciones de plástico.</p><span class="year">1972</span></div>
+      <div class="card"><h3>Atari Pong (Home)</h3><div class="maker">Atari</div><p>Versión casera del arcade que popularizó los videojuegos en los living.</p><span class="year">1975</span></div>
+      <div class="card"><h3>Coleco Telstar</h3><div class="maker">Coleco</div><p>Consola dedicada de bajo costo basada en un único chip de video.</p><span class="year">1976</span></div>
+    </div>
+  </section>
+
+  <section class="gen" id="g2">
+    <div class="gen-head">
+      <span class="gen-num">GEN 02</span>
+      <h2 class="gen-title">Cartuchos intercambiables</h2>
+      <span class="gen-years">1976 – 1984</span>
+    </div>
+    <div class="gen-rule"></div>
+    <div class="grid">
+      <div class="card"><h3>Atari 2600</h3><div class="maker">Atari</div><p>Populariza el cartucho intercambiable y crea la primera gran biblioteca de juegos.</p><span class="year">1977</span></div>
+      <div class="card"><h3>Intellivision</h3><div class="maker">Mattel</div><p>Gráficos más avanzados que Atari y un teclado numérico como control.</p><span class="year">1979</span></div>
+      <div class="card"><h3>ColecoVision</h3><div class="maker">Coleco</div><p>Conocida por sus conversiones fieles de juegos de arcade.</p><span class="year">1982</span></div>
+      <div class="card"><h3>Atari 5200</h3><div class="maker">Atari</div><p>Sucesora del 2600, con joystick analógico centrado.</p><span class="year">1982</span></div>
+    </div>
+  </section>
+
+  <section class="gen" id="g3">
+    <div class="gen-head">
+      <span class="gen-num">GEN 03</span>
+      <h2 class="gen-title">La era de 8 bits</h2>
+      <span class="gen-years">1983 – 1992</span>
+    </div>
+    <div class="gen-rule"></div>
+    <div class="grid">
+      <div class="card"><h3>Nintendo Entertainment System</h3><div class="maker">Nintendo</div><p>Revive la industria tras el crac de 1983 y define el estándar del control moderno.</p><span class="year">1983</span></div>
+      <div class="card"><h3>Sega Master System</h3><div class="maker">Sega</div><p>Alternativa técnicamente superior al NES, fuerte en Europa y Brasil.</p><span class="year">1985</span></div>
+      <div class="card"><h3>Atari 7800</h3><div class="maker">Atari</div><p>Compatible con cartuchos del 2600, con gráficos mejorados.</p><span class="year">1986</span></div>
+    </div>
+  </section>
+
+  <section class="gen" id="g4">
+    <div class="gen-head">
+      <span class="gen-num">GEN 04</span>
+      <h2 class="gen-title">La guerra de los 16 bits</h2>
+      <span class="gen-years">1987 – 1996</span>
+    </div>
+    <div class="gen-rule"></div>
+    <div class="grid">
+      <div class="card"><h3>Sega Genesis / Mega Drive</h3><div class="maker">Sega</div><p>"Genesis does what Nintendon't": velocidad y actitud frente a Nintendo.</p><span class="year">1988</span></div>
+      <div class="card"><h3>Super Nintendo (SNES)</h3><div class="maker">Nintendo</div><p>Procesador de modo 7 y una biblioteca de RPGs y plataformeros icónicos.</p><span class="year">1990</span></div>
+      <div class="card"><h3>TurboGrafx-16</h3><div class="maker">NEC / Hudson Soft</div><p>Pionera técnica con enorme éxito en Japón como PC Engine.</p><span class="year">1987</span></div>
+      <div class="card"><h3>Neo Geo AES</h3><div class="maker">SNK</div><p>Hardware de arcade llevado al living, con un precio de lujo.</p><span class="year">1990</span></div>
+    </div>
+  </section>
+
+  <section class="gen" id="g5">
+    <div class="gen-head">
+      <span class="gen-num">GEN 05</span>
+      <h2 class="gen-title">El salto a las 3D</h2>
+      <span class="gen-years">1993 – 2002</span>
+    </div>
+    <div class="gen-rule"></div>
+    <div class="grid">
+      <div class="card"><h3>PlayStation</h3><div class="maker">Sony</div><p>El disco compacto reemplaza al cartucho y Sony entra como líder de la industria.</p><span class="year">1994</span></div>
+      <div class="card"><h3>Sega Saturn</h3><div class="maker">Sega</div><p>Potente en 2D pero compleja de programar en 3D, con lanzamiento anticipado sorpresa.</p><span class="year">1994</span></div>
+      <div class="card"><h3>Nintendo 64</h3><div class="maker">Nintendo</div><p>Mantiene el cartucho y el joystick analógico integrado por primera vez.</p><span class="year">1996</span></div>
+    </div>
+  </section>
+
+  <section class="gen" id="g6">
+    <div class="gen-head">
+      <span class="gen-num">GEN 06</span>
+      <h2 class="gen-title">Multimedia y online</h2>
+      <span class="gen-years">1998 – 2006</span>
+    </div>
+    <div class="gen-rule"></div>
+    <div class="grid">
+      <div class="card"><h3>Sega Dreamcast</h3><div class="maker">Sega</div><p>Primera consola con módem integrado para jugar online; última de Sega.</p><span class="year">1998</span></div>
+      <div class="card"><h3>PlayStation 2</h3><div class="maker">Sony</div><p>La consola más vendida de la historia, reproducía DVD y era retrocompatible.</p><span class="year">2000</span></div>
+      <div class="card"><h3>Xbox</h3><div class="maker">Microsoft</div><p>Debut de Microsoft en consolas, con disco duro integrado y Xbox Live.</p><span class="year">2001</span></div>
+      <div class="card"><h3>GameCube</h3><div class="maker">Nintendo</div><p>Formato compacto en minidiscos, enfocada en el multijugador local.</p><span class="year">2001</span></div>
+    </div>
+  </section>
+
+  <section class="gen" id="g7">
+    <div class="gen-head">
+      <span class="gen-num">GEN 07</span>
+      <h2 class="gen-title">Alta definición</h2>
+      <span class="gen-years">2005 – 2013</span>
+    </div>
+    <div class="gen-rule"></div>
+    <div class="grid">
+      <div class="card"><h3>Xbox 360</h3><div class="maker">Microsoft</div><p>Fuerte enfoque online con Xbox Live y logros; llega un año antes que su rival.</p><span class="year">2005</span></div>
+      <div class="card"><h3>PlayStation 3</h3><div class="maker">Sony</div><p>Incorpora Blu-ray y el procesador Cell de gran poder de cálculo.</p><span class="year">2006</span></div>
+      <div class="card"><h3>Wii</h3><div class="maker">Nintendo</div><p>El control por movimiento la convierte en un fenómeno de masas.</p><span class="year">2006</span></div>
+    </div>
+  </section>
+
+  <section class="gen" id="g8">
+    <div class="gen-head">
+      <span class="gen-num">GEN 08</span>
+      <h2 class="gen-title">Streaming y ecosistemas</h2>
+      <span class="gen-years">2012 – 2020</span>
+    </div>
+    <div class="gen-rule"></div>
+    <div class="grid">
+      <div class="card"><h3>Wii U</h3><div class="maker">Nintendo</div><p>Introduce el segundo pantalla con el GamePad; comercialmente poco exitosa.</p><span class="year">2012</span></div>
+      <div class="card"><h3>PlayStation 4</h3><div class="maker">Sony</div><p>Vuelve a priorizar a los desarrolladores y domina la generación en ventas.</p><span class="year">2013</span></div>
+      <div class="card"><h3>Xbox One</h3><div class="maker">Microsoft</div><p>Apuesta inicial por el "todo en uno" multimedia antes de reenfocarse en juegos.</p><span class="year">2013</span></div>
+      <div class="card"><h3>Nintendo Switch</h3><div class="maker">Nintendo</div><p>Híbrida entre consola de living y portátil, con controles Joy-Con desmontables.</p><span class="year">2017</span></div>
+    </div>
+  </section>
+
+  <section class="gen" id="g9">
+    <div class="gen-head">
+      <span class="gen-num">GEN 09</span>
+      <h2 class="gen-title">Ray tracing y SSD</h2>
+      <span class="gen-years">2020 — presente</span>
+    </div>
+    <div class="gen-rule"></div>
+    <div class="grid">
+      <div class="card"><h3>PlayStation 5</h3><div class="maker">Sony</div><p>SSD ultrarrápido y control DualSense con retroalimentación háptica.</p><span class="year">2020</span></div>
+      <div class="card"><h3>Xbox Series X/S</h3><div class="maker">Microsoft</div><p>Dos modelos en paralelo y fuerte apuesta por Game Pass en la nube.</p><span class="year">2020</span></div>
+      <div class="card"><h3>Nintendo Switch 2</h3><div class="maker">Nintendo</div><p>Sucesora de la Switch original, con pantalla más grande y mejor rendimiento.</p><span class="year">2025</span></div>
+    </div>
+  </section>
+
+  <section class="gen" id="handhelds">
+    <div class="gen-head">
+      <span class="gen-num">EXTRA</span>
+      <h2 class="gen-title">Portátiles que dejaron huella</h2>
+      <span class="gen-years">1989 — presente</span>
+    </div>
+    <div class="gen-rule"></div>
+    <div class="grid">
+      <div class="card"><h3>Game Boy</h3><div class="maker">Nintendo</div><p>Pantalla monocromática y una batería que duraba días; domina la década del 90.</p><span class="year">1989</span></div>
+      <div class="card"><h3>Game Boy Advance</h3><div class="maker">Nintendo</div><p>Potencia cercana a la SNES en formato de bolsillo.</p><span class="year">2001</span></div>
+      <div class="card"><h3>Nintendo DS</h3><div class="maker">Nintendo</div><p>Doble pantalla táctil; se convierte en la segunda consola más vendida de la historia.</p><span class="year">2004</span></div>
+      <div class="card"><h3>PlayStation Portable</h3><div class="maker">Sony</div><p>Multimedia potente con soporte para UMD, música y video.</p><span class="year">2004</span></div>
+      <div class="card"><h3>PlayStation Vita</h3><div class="maker">Sony</div><p>Pantalla OLED y doble stick analógico, adelantada a su tiempo.</p><span class="year">2011</span></div>
+      <div class="card"><h3>Steam Deck</h3><div class="maker">Valve</div><p>PC portátil pensada para correr la biblioteca de Steam en cualquier lado.</p><span class="year">2022</span></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>Archivo de Consolas</strong> — documento de ejemplo para práctica de despliegue web.
+</footer>
+
+</body>
+</html>
